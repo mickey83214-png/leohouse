@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>買房評估表｜leohouse_1218</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #8A9C20;
+  --gold-dim: #6B7A18;
+  --gold-dark: #4A5610;
+  --bg: #F7F5F0;
+  --bg2: #EDEAE3;
+  --card: #ffffff;
+  --card-border: #E0D8C8;
+  --text: #1A1710;
+  --text-dim: #6B6558;
+  --red: #D32F2F;
+  --green: #558B2F;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── BG TEXTURE ── */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(140,156,32,.04), transparent),
+    radial-gradient(ellipse 40% 60% at 80% 80%, rgba(140,156,32,.03), transparent);
+  pointer-events:none; z-index:0;
+}
+
+.container {
+  position:relative; z-index:1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+/* ── HEADER ── */
+.header { text-align:center; margin-bottom:48px; }
+
+.header-tag {
+  display:inline-block;
+  font-family:'DM Serif Display',serif;
+  font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold-dim);
+  border:1px solid rgba(107,122,24,.35);
+  padding:4px 14px; margin-bottom:20px;
+}
+
+.header h1 {
+  font-family:'Noto Serif TC',serif;
+  font-size:38px; font-weight:900;
+  line-height:1.15; letter-spacing:2px;
+  color:var(--gold);
+  text-shadow:none;
+  margin-bottom:12px;
+}
+
+.header p {
+  font-size:14px; color:var(--text-dim);
+  line-height:1.8; letter-spacing:.5px;
+}
+
+.brand-sig {
+  margin-top:16px;
+  font-family:'DM Serif Display',serif;
+  font-size:11px; letter-spacing:2px;
+  color:rgba(107,122,24,.6);
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  margin-bottom:40px;
+}
+.progress-info {
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:8px;
+}
+.progress-step {
+  font-family:'DM Serif Display',serif;
+  font-size:11px; letter-spacing:2px;
+  color:var(--gold-dim);
+}
+.progress-pct {
+  font-family:'DM Serif Display',serif;
+  font-size:11px; letter-spacing:1px;
+  color:rgba(180,200,60,.5);
+}
+.progress-bar {
+  height:2px; background:rgba(180,200,60,.12);
+  border-radius:2px; overflow:hidden;
+}
+.progress-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--gold-dim));
+  border-radius:2px;
+  transition:width .5s ease;
+}
+
+/* ── SECTION ── */
+.section {
+  margin-bottom:36px;
+  animation:fadeUp .4s ease both;
+}
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.section-header {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:20px;
+}
+.section-num {
+  font-family:'DM Serif Display',serif;
+  font-size:32px; color:var(--gold-dim);
+  line-height:1; flex-shrink:0;
+}
+.section-title {
+  font-family:'Noto Serif TC',serif;
+  font-size:17px; font-weight:700;
+  color:var(--text); letter-spacing:1px;
+  line-height:1.4;
+}
+.section-sub {
+  font-size:11px; color:var(--text-dim);
+  margin-top:3px; letter-spacing:.5px;
+}
+
+/* ── QUESTION ── */
+.question { margin-bottom:24px; }
+.question-label {
+  font-family:'Noto Serif TC',serif;
+  font-size:14px; font-weight:600;
+  color:var(--text); margin-bottom:12px;
+  line-height:1.6; letter-spacing:.5px;
+}
+.question-label .req { color:var(--gold); margin-left:4px; }
+
+/* ── OPTIONS ── */
+.options { display:flex; flex-direction:column; gap:8px; }
+.option {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 16px;
+  background:var(--card);
+  border:1px solid #E0D8C8;
+  border-radius:6px;
+  cursor:pointer;
+  transition:all .2s ease;
+  user-select:none;
+}
+.option:hover {
+  background:rgba(107,122,24,.07);
+  border-color:rgba(180,200,60,.35);
+}
+.option.selected {
+  background:rgba(107,122,24,.1);
+  border-color:var(--gold-dim);
+}
+.option-dot {
+  width:18px; height:18px; border-radius:50%;
+  border:1.5px solid rgba(107,122,24,.4);
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.option.selected .option-dot {
+  background:#6B7A18;
+  border-color:#6B7A18;
+}
+.option-dot::after {
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:#0C0A07; opacity:0;
+  transition:opacity .2s;
+}
+.option.selected .option-dot::after { opacity:1; }
+.option-text {
+  font-size:13px; color:var(--text-dim);
+  line-height:1.5; letter-spacing:.3px;
+  transition:color .2s;
+}
+.option.selected .option-text { color:var(--text); }
+
+/* ── INPUT ── */
+.input-wrap { position:relative; }
+.input-field {
+  width:100%; padding:12px 16px;
+  background:var(--card);
+  border:1px solid #E0D8C8;
+  border-radius:6px;
+  color:var(--text); font-size:14px;
+  font-family:'Noto Sans TC',sans-serif;
+  outline:none; transition:border-color .2s;
+  appearance:none;
+}
+.input-field:focus { border-color:var(--gold-dim); }
+.input-field::placeholder { color:var(--text-dim); }
+select.input-field { cursor:pointer; }
+option { background:#1A1810; color:var(--text); }
+
+/* range slider */
+.range-wrap { padding:4px 0; }
+.range-slider {
+  width:100%; -webkit-appearance:none;
+  height:3px; border-radius:2px;
+  background:rgba(107,122,24,.18);
+  outline:none; cursor:pointer;
+}
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:20px; height:20px; border-radius:50%;
+  background:var(--gold-dim);
+  border:2px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(180,200,60,.2);
+  cursor:pointer;
+}
+.range-label {
+  display:flex; justify-content:space-between;
+  margin-top:8px;
+  font-size:11px; color:var(--text-dim); letter-spacing:.5px;
+}
+.range-val {
+  text-align:center; margin-top:8px;
+  font-family:'DM Serif Display',serif;
+  font-size:22px; color:var(--gold);
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height:1px; background:rgba(107,122,24,.12);
+  margin:40px 0;
+  position:relative;
+}
+.divider::after {
+  content:'◆';
+  position:absolute; left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  font-size:10px; color:rgba(107,122,24,.3);
+  background:var(--bg); padding:0 10px;
+}
+
+/* ── SUBMIT ── */
+.submit-wrap { text-align:center; margin-top:40px; }
+.submit-btn {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,#8A9C20,#6B7A18);
+  color:#ffffff; border:none; cursor:pointer;
+  font-family:'Noto Serif TC',serif;
+  font-size:15px; font-weight:700;
+  letter-spacing:2px; padding:16px 48px;
+  border-radius:2px;
+  transition:all .25s;
+  box-shadow:0 4px 24px rgba(107,122,24,.25);
+}
+.submit-btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(107,122,24,.35);
+}
+.submit-btn:active { transform:translateY(0); }
+
+/* ── RESULT ── */
+#result { display:none; }
+.result-card {
+  background:var(--card); border:1px solid #E0D8C8;
+  border-radius:8px; padding:32px 28px;
+  text-align:center; margin-bottom:24px;
+  animation:fadeUp .5s ease both;
+}
+.result-score-label {
+  font-family:'DM Serif Display',serif;
+  font-size:11px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--text-dim); margin-bottom:12px;
+}
+.result-score {
+  font-family:'DM Serif Display',serif;
+  font-size:80px; line-height:1;
+  margin-bottom:8px;
+}
+.result-score.high { color:#558B2F; text-shadow:none; }
+.result-score.mid  { color:#E65100; text-shadow:none; }
+.result-score.low  { color:#C62828; text-shadow:none; }
+
+.result-title {
+  font-family:'Noto Serif TC',serif;
+  font-size:22px; font-weight:900;
+  color:var(--text); margin-bottom:10px; letter-spacing:1px;
+}
+.result-desc {
+  font-size:13px; color:var(--text-dim);
+  line-height:1.85; max-width:440px; margin:0 auto;
+}
+
+.result-bars { margin:28px 0; text-align:left; }
+.rbar-item { margin-bottom:16px; }
+.rbar-header {
+  display:flex; justify-content:space-between;
+  font-size:12px; margin-bottom:6px;
+}
+.rbar-name { color:var(--text); letter-spacing:.5px; }
+.rbar-val { color:var(--gold-dim); font-family:'DM Serif Display',serif; }
+.rbar-track {
+  height:4px; background:rgba(0,0,0,.08);
+  border-radius:2px; overflow:hidden;
+}
+.rbar-fill {
+  height:100%; border-radius:2px;
+  transition:width 1s ease;
+}
+.rbar-fill.g { background:linear-gradient(90deg,#7CB342,#558B2F); }
+.rbar-fill.o { background:linear-gradient(90deg,#FFA726,#F57C00); }
+.rbar-fill.r { background:linear-gradient(90deg,#E53935,#C62828); }
+
+.result-suggestions {
+  background:rgba(107,122,24,.05); border:1px solid rgba(107,122,24,.15);
+  border-radius:6px; padding:20px; margin-top:20px; text-align:left;
+}
+.result-suggestions h4 {
+  font-family:'Noto Serif TC',serif;
+  font-size:14px; font-weight:700;
+  color:var(--gold); margin-bottom:14px; letter-spacing:1px;
+}
+.suggestion-item {
+  display:flex; gap:10px; margin-bottom:10px; align-items:flex-start;
+}
+.suggestion-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--gold-dim); flex-shrink:0; margin-top:5px;
+}
+.suggestion-text { font-size:12.5px; color:var(--text-dim); line-height:1.65; }
+
+.cta-final {
+  text-align:center; margin-top:32px; padding:24px;
+  border:1px solid rgba(107,122,24,.2); border-radius:6px;
+  background:rgba(107,122,24,.05);
+}
+.cta-final p {
+  font-family:'Noto Serif TC',serif;
+  font-size:15px; font-weight:600;
+  color:var(--text); margin-bottom:10px; letter-spacing:1px;
+}
+.cta-keyword {
+  display:inline-block;
+  font-family:'Noto Serif TC',serif;
+  font-size:24px; font-weight:900;
+  color:var(--gold);
+  border:2px solid var(--gold);
+  padding:6px 24px; letter-spacing:4px;
+  text-shadow:none;
+  margin:8px 0;
+}
+.cta-final .sub {
+  font-size:11.5px; color:var(--text-dim);
+  margin-top:8px; letter-spacing:.5px;
+}
+
+.reset-btn {
+  display:inline-block; margin-top:20px;
+  font-family:'DM Serif Display',serif;
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--text-dim); cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  padding-bottom:2px; transition:color .2s;
+}
+.reset-btn:hover { color:var(--gold-dim); }
+
+/* ── 預約諮詢區塊 ── */
+.consult-wrap {
+  margin-top:16px;
+  border:1px solid #E0D8C8;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fff;
+}
+.consult-header {
+  display:flex; align-items:center; gap:14px;
+  padding:16px 20px;
+  background:#F7F5F0;
+  border-bottom:1px solid #E0D8C8;
+}
+.consult-icon { font-size:20px; flex-shrink:0; }
+.consult-title {
+  font-family:"Noto Serif TC",serif;
+  font-size:14px; font-weight:700;
+  color:#1A1710; letter-spacing:.5px;
+}
+.consult-sub {
+  font-size:11px; color:#6B6558; margin-top:2px;
+}
+.consult-btn {
+  display:block; text-align:center;
+  padding:15px 20px;
+  background:#6B7A18; color:#fff;
+  font-family:"Noto Serif TC",serif;
+  font-size:14px; font-weight:700;
+  letter-spacing:1.5px; text-decoration:none;
+  transition:background .2s;
+}
+.consult-btn:hover { background:#8A9C20; }
+
+/* ── GOOGLE FORM ── */
+.gform-wrap {
+  margin-top:28px;
+  border:1px solid #E0D8C8;
+  border-radius:8px;
+  overflow:hidden;
+  background:#fff;
+}
+.gform-header {
+  display:flex; align-items:center; gap:14px;
+  padding:18px 22px;
+  background:#F7F5F0;
+  border-bottom:1px solid #E0D8C8;
+}
+.gform-icon { font-size:22px; flex-shrink:0; }
+.gform-title {
+  font-family:"Noto Serif TC",serif;
+  font-size:15px; font-weight:700;
+  color:#1A1710; letter-spacing:.5px;
+}
+.gform-sub {
+  font-size:11.5px; color:#6B6558;
+  margin-top:3px;
+}
+.gform-body { position:relative; }
+.gform-iframe {
+  width:100%; height:620px;
+  border:none; display:block;
+}
+.gform-fallback {
+  padding:20px; text-align:center;
+  border-top:1px solid #E0D8C8;
+  background:#F7F5F0;
+}
+.gform-fallback p {
+  font-size:12px; color:#6B6558; margin-bottom:12px;
+}
+.gform-btn {
+  display:inline-block;
+  background:#6B7A18; color:#fff;
+  font-family:"Noto Serif TC",serif;
+  font-size:13px; font-weight:600;
+  letter-spacing:1px; padding:11px 28px;
+  border-radius:3px; text-decoration:none;
+  transition:background .2s;
+}
+.gform-btn:hover { background:#8A9C20; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-tag">leohouse_1218 出品</div>
+    <h1>買房<br>適合度評估表</h1>
+    <p>填完以下問題，系統自動計算你的買房準備指數<br>並給出專屬建議</p>
+    <div class="brand-sig">晏誠Leo｜leohouse_1218</div>
+  </div>
+
+  <!-- FORM -->
+  <div id="form-area">
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="progress-step" id="prog-step">第 1 部分，共 4 部分</span>
+        <span class="progress-pct" id="prog-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- PART 1：財務能力 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-title">財務能力</div>
+          <div class="section-sub">了解你目前的資金狀況</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你目前的月收入大約是？<span class="req">*</span></div>
+        <div class="options" id="q1">
+          <div class="option" data-val="1" onclick="select(this,'q1',1)"><div class="option-dot"></div><div class="option-text">3萬以下</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q1',2)"><div class="option-dot"></div><div class="option-text">3～5萬</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q1',3)"><div class="option-dot"></div><div class="option-text">5～8萬</div></div>
+          <div class="option" data-val="4" onclick="select(this,'q1',4)"><div class="option-dot"></div><div class="option-text">8萬以上</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">目前手邊的存款（可動用）約多少？<span class="req">*</span></div>
+        <div class="options" id="q2">
+          <div class="option" data-val="1" onclick="select(this,'q2',1)"><div class="option-dot"></div><div class="option-text">50萬以下</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q2',2)"><div class="option-dot"></div><div class="option-text">50～150萬</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q2',3)"><div class="option-dot"></div><div class="option-text">150～300萬</div></div>
+          <div class="option" data-val="4" onclick="select(this,'q2',4)"><div class="option-dot"></div><div class="option-text">300萬以上</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">目前每月的固定支出（含房租）佔收入比例？<span class="req">*</span></div>
+        <div class="options" id="q3">
+          <div class="option" data-val="4" onclick="select(this,'q3',4)"><div class="option-dot"></div><div class="option-text">30%以下（很寬裕）</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q3',3)"><div class="option-dot"></div><div class="option-text">30～50%（尚可）</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q3',2)"><div class="option-dot"></div><div class="option-text">50～70%（有點緊）</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q3',1)"><div class="option-dot"></div><div class="option-text">70%以上（很吃力）</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">目前有負債（信貸、車貸、學貸等）嗎？<span class="req">*</span></div>
+        <div class="options" id="q4">
+          <div class="option" data-val="4" onclick="select(this,'q4',4)"><div class="option-dot"></div><div class="option-text">完全沒有</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q4',3)"><div class="option-dot"></div><div class="option-text">有，但月繳低於1萬</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q4',2)"><div class="option-dot"></div><div class="option-text">有，月繳1～3萬</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q4',1)"><div class="option-dot"></div><div class="option-text">有，月繳3萬以上</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 2：購屋時機 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-title">購屋時機</div>
+          <div class="section-sub">評估你目前的生活與工作狀態</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你的工作或收入穩定度如何？<span class="req">*</span></div>
+        <div class="options" id="q5">
+          <div class="option" data-val="4" onclick="select(this,'q5',4)"><div class="option-dot"></div><div class="option-text">非常穩定（正職，年資3年以上）</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q5',3)"><div class="option-dot"></div><div class="option-text">穩定（正職，年資1～3年）</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q5',2)"><div class="option-dot"></div><div class="option-text">尚可（自雇/接案，有固定收入）</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q5',1)"><div class="option-dot"></div><div class="option-text">不穩定（剛換工作/創業初期）</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">未來3年內，你的居住地點有可能大幅改變嗎？<span class="req">*</span></div>
+        <div class="options" id="q6">
+          <div class="option" data-val="4" onclick="select(this,'q6',4)"><div class="option-dot"></div><div class="option-text">不會，我確定要住這裡</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q6',3)"><div class="option-dot"></div><div class="option-text">可能性很低</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q6',2)"><div class="option-dot"></div><div class="option-text">說不定，還在觀望</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q6',1)"><div class="option-dot"></div><div class="option-text">很可能搬遷或移居</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你的家庭結構近期有重大變動嗎？（婚育計畫等）<span class="req">*</span></div>
+        <div class="options" id="q7">
+          <div class="option" data-val="4" onclick="select(this,'q7',4)"><div class="option-dot"></div><div class="option-text">已婚/已有子女，狀態穩定</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q7',3)"><div class="option-dot"></div><div class="option-text">近期有婚育計畫，但方向明確</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q7',2)"><div class="option-dot"></div><div class="option-text">單身，未來還不確定</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q7',1)"><div class="option-dot"></div><div class="option-text">生活正在重大調整中，方向尚未確定</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 3：目標判斷 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-title">目標判斷</div>
+          <div class="section-sub">釐清你買房的出發點</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你買房的主要目的是？<span class="req">*</span></div>
+        <div class="options" id="q8">
+          <div class="option" data-val="4" onclick="select(this,'q8',4)"><div class="option-dot"></div><div class="option-text">自住（有明確需求）</div></div>
+          <div class="option" data-val="4" onclick="select(this,'q8',4)"><div class="option-dot"></div><div class="option-text">投資出租（被動收入）</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q8',3)"><div class="option-dot"></div><div class="option-text">自住 + 未來可能出租</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q8',2)"><div class="option-dot"></div><div class="option-text">還不確定，先了解市場</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你對買房這件事，內心的準備狀態？<span class="req">*</span></div>
+        <div class="options" id="q9">
+          <div class="option" data-val="4" onclick="select(this,'q9',4)"><div class="option-dot"></div><div class="option-text">非常積極，已開始看房</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q9',3)"><div class="option-dot"></div><div class="option-text">想買，但需要更多資訊</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q9',2)"><div class="option-dot"></div><div class="option-text">猶豫，擔心時機不對</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q9',1)"><div class="option-dot"></div><div class="option-text">不確定，只是先評估看看</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你能承受的貸款月繳壓力是？<span class="req">*</span></div>
+        <div class="options" id="q10">
+          <div class="option" data-val="4" onclick="select(this,'q10',4)"><div class="option-dot"></div><div class="option-text">月收入30%以下（輕鬆）</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q10',3)"><div class="option-dot"></div><div class="option-text">月收入30～40%（可接受）</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q10',2)"><div class="option-dot"></div><div class="option-text">月收入40～50%（有點緊但還行）</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q10',1)"><div class="option-dot"></div><div class="option-text">月收入50%以上（很有壓力）</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 4：知識準備 -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-title">知識準備度</div>
+          <div class="section-sub">了解你對房產的認識程度</div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你了解「房貸試算」的方式嗎？<span class="req">*</span></div>
+        <div class="options" id="q11">
+          <div class="option" data-val="4" onclick="select(this,'q11',4)"><div class="option-dot"></div><div class="option-text">完全了解，會自己試算</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q11',3)"><div class="option-dot"></div><div class="option-text">大概懂，查過一些資料</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q11',2)"><div class="option-dot"></div><div class="option-text">只知道大概有頭期款、每月繳貸款</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q11',1)"><div class="option-dot"></div><div class="option-text">完全不懂</div></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-label">你是否了解「自備款」、「貸款成數」等基本概念？<span class="req">*</span></div>
+        <div class="options" id="q12">
+          <div class="option" data-val="4" onclick="select(this,'q12',4)"><div class="option-dot"></div><div class="option-text">非常了解</div></div>
+          <div class="option" data-val="3" onclick="select(this,'q12',3)"><div class="option-dot"></div><div class="option-text">了解一些</div></div>
+          <div class="option" data-val="2" onclick="select(this,'q12',2)"><div class="option-dot"></div><div class="option-text">聽過但不確定</div></div>
+          <div class="option" data-val="1" onclick="select(this,'q12',1)"><div class="option-dot"></div><div class="option-text">完全陌生</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="calculate()">
+        ✦ 立即查看評估結果
+      </button>
+    </div>
+
+  </div><!-- /form-area -->
+
+  <!-- RESULT -->
+  <div id="result">
+    <div class="result-card">
+      <div class="result-score-label">你的買房準備指數</div>
+      <div class="result-score" id="r-score">—</div>
+      <div class="result-title" id="r-title">—</div>
+      <div class="result-desc" id="r-desc">—</div>
+    </div>
+
+    <div class="result-bars">
+      <div class="rbar-item">
+        <div class="rbar-header"><span class="rbar-name">💰 財務能力</span><span class="rbar-val" id="rb1-val">—</span></div>
+        <div class="rbar-track"><div class="rbar-fill" id="rb1" style="width:0%"></div></div>
+      </div>
+      <div class="rbar-item">
+        <div class="rbar-header"><span class="rbar-name">⏱ 購屋時機</span><span class="rbar-val" id="rb2-val">—</span></div>
+        <div class="rbar-track"><div class="rbar-fill" id="rb2" style="width:0%"></div></div>
+      </div>
+      <div class="rbar-item">
+        <div class="rbar-header"><span class="rbar-name">🎯 目標明確度</span><span class="rbar-val" id="rb3-val">—</span></div>
+        <div class="rbar-track"><div class="rbar-fill" id="rb3" style="width:0%"></div></div>
+      </div>
+      <div class="rbar-item">
+        <div class="rbar-header"><span class="rbar-name">📚 知識準備度</span><span class="rbar-val" id="rb4-val">—</span></div>
+        <div class="rbar-track"><div class="rbar-fill" id="rb4" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="result-suggestions">
+      <h4>✦ 專屬建議</h4>
+      <div id="suggestions"></div>
+    </div>
+
+    <div class="consult-wrap">
+      <div class="consult-header">
+        <span class="consult-icon">📅</span>
+        <div>
+          <div class="consult-title">或直接預約免費諮詢</div>
+          <div class="consult-sub">填寫表單，Leo 會在 24 小時內與你聯繫</div>
+        </div>
+      </div>
+      <a href="https://forms.gle/CReyRVC81h3nftnF7" target="_blank" class="consult-btn">
+        前往預約表單 →
+      </a>
+    </div>
+
+    <div style="text-align:center;margin-top:24px;">
+      <div class="reset-btn" onclick="reset()">↺ 重新填寫</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// scores per question group
+const scores = { q1:0, q2:0, q3:0, q4:0, q5:0, q6:0, q7:0, q8:0, q9:0, q10:0, q11:0, q12:0 };
+
+function select(el, group, val) {
+  document.querySelectorAll('#'+group+' .option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  scores[group] = val;
+  updateProgress();
+}
+
+function updateProgress() {
+  const filled = Object.values(scores).filter(v => v > 0).length;
+  const pct = Math.round(filled / 12 * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  const part = filled <= 4 ? '第 1 部分，共 4 部分' :
+               filled <= 7 ? '第 2 部分，共 4 部分' :
+               filled <= 10 ? '第 3 部分，共 4 部分' : '第 4 部分，共 4 部分';
+  document.getElementById('prog-step').textContent = part;
+}
+
+function calculate() {
+  const answered = Object.values(scores).filter(v => v > 0).length;
+  if (answered < 12) {
+    alert('請回答全部 12 道題目 😊');
+    return;
+  }
+
+  // group scores (max each group = 16 or 12)
+  const fin = scores.q1 + scores.q2 + scores.q3 + scores.q4; // max 16
+  const tim = scores.q5 + scores.q6 + scores.q7;              // max 12
+  const goal = scores.q8 + scores.q9 + scores.q10;            // max 12
+  const know = scores.q11 + scores.q12;                        // max 8
+
+  const finPct  = Math.round(fin  / 16 * 100);
+  const timPct  = Math.round(tim  / 12 * 100);
+  const goalPct = Math.round(goal / 12 * 100);
+  const knowPct = Math.round(know / 8  * 100);
+
+  const total = Math.round((finPct * 0.35) + (timPct * 0.25) + (goalPct * 0.25) + (knowPct * 0.15));
+
+  // display
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const scoreEl = document.getElementById('r-score');
+  scoreEl.textContent = total;
+  scoreEl.className = 'result-score ' + (total >= 70 ? 'high' : total >= 45 ? 'mid' : 'low');
+
+  let title, desc, suggestions, barColors;
+
+  if (total >= 70) {
+    title = '🏠 準備充分，可以出手了！';
+    desc  = '你在財務、時機、目標與知識各方面都有相當好的準備。現在是你認真看房、採取行動的好時機，不要再等了。';
+    suggestions = [
+      '建議開始鎖定目標區域，積極看房比較',
+      '可找銀行預先核貸，了解你的額度上限',
+      '搭配投資報酬率試算，找出最適合你的物件類型',
+      '有任何問題歡迎私訊Leo，一起規劃你的買房策略'
+    ];
+    barColors = ['g','g','g','g'];
+  } else if (total >= 45) {
+    title = '📋 方向正確，還差臨門一腳';
+    desc  = '你已經有不錯的基礎，但在某些方面還需要補強。現在最重要的是釐清目標、充實知識，再搭配具體的財務規劃，就能大幅提升你的買房成功率。';
+    suggestions = [
+      finPct  < 60 ? '先加強存款計畫，目標至少準備好自備款100～150萬' : '財務狀況不錯，繼續維持儲蓄習慣',
+      timPct  < 60 ? '工作或生活的穩定性還需觀察，建議等確定後再行動' : '時機上你掌握得不錯',
+      goalPct < 60 ? '建議先想清楚買房目的（自住vs投資），方向明確更容易成功' : '目標清晰是好的開始',
+      '歡迎私訊Leo進行一對一諮詢，幫你找到最快速補強的方向'
+    ];
+    barColors = [finPct>=60?'g':'o', timPct>=60?'g':'o', goalPct>=60?'g':'o', knowPct>=60?'g':'o'];
+  } else {
+    title = '🌱 現在是學習準備期';
+    desc  = '別擔心，每個成功買房的人都從這個階段開始。現在的你最重要的任務是打好財務基礎、建立正確的房產觀念，讓自己在1～2年內做好充分準備。';
+    suggestions = [
+      '設定每月強制儲蓄目標，先累積到50萬以上的備用資金',
+      '開始學習基礎房產知識：貸款成數、頭期款、房貸試算',
+      '關注目標區域的行情變化，培養市場敏感度',
+      '訂閱Leo的帳號，持續學習房產投資知識，不走彎路'
+    ];
+    barColors = ['r','r','r','r'];
+  }
+
+  document.getElementById('r-title').textContent = title;
+  document.getElementById('r-desc').textContent  = desc;
+
+  // bars
+  setTimeout(() => {
+    setBar('rb1', finPct,  barColors[0]); document.getElementById('rb1-val').textContent = finPct  + '%';
+    setBar('rb2', timPct,  barColors[1]); document.getElementById('rb2-val').textContent = timPct  + '%';
+    setBar('rb3', goalPct, barColors[2]); document.getElementById('rb3-val').textContent = goalPct + '%';
+    setBar('rb4', knowPct, barColors[3]); document.getElementById('rb4-val').textContent = knowPct + '%';
+  }, 200);
+
+  const sug = document.getElementById('suggestions');
+  sug.innerHTML = suggestions.map(s =>
+    `<div class="suggestion-item"><div class="suggestion-dot"></div><div class="suggestion-text">${s}</div></div>`
+  ).join('');
+}
+
+function setBar(id, pct, cls) {
+  const el = document.getElementById(id);
+  el.className = 'rbar-fill ' + cls;
+  el.style.width = pct + '%';
+}
+
+function reset() {
+  Object.keys(scores).forEach(k => scores[k] = 0);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('form-area').style.display = 'block';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('prog-fill').style.width = '0%';
+  document.getElementById('prog-pct').textContent = '0%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>房地產槓桿試算｜leohouse_1218</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;900&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF8;--bg2:#F4F1EB;--bg3:#EDE9E0;
+  --gold:#B8942A;--gold2:#8A6E20;--gold-lt:#F5E6B8;
+  --dark:#1C1810;--mid:#4A3E28;--dim:rgba(28,24,16,0.55);--dimmer:rgba(28,24,16,0.38);
+  --up:#2E7D40;--down:#C0392B;--border:rgba(184,148,42,0.25);--shadow:0 2px 20px rgba(28,24,16,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--dark);font-family:'Noto Serif TC',serif;min-height:100vh;}
+
+header{
+  position:sticky;top:0;z-index:100;
+  background:#fff;border-bottom:2px solid var(--gold);
+  padding:0 40px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 12px rgba(28,24,16,0.08);
+}
+.logo{
+  font-family:'DM Mono',monospace;
+  font-size:16px;font-weight:500;
+  color:var(--gold2);letter-spacing:0.06em;
+}
+.header-cta{
+  background:var(--gold);color:#fff;
+  font-size:13px;font-weight:700;letter-spacing:0.08em;
+  padding:10px 22px;text-decoration:none;transition:all 0.2s;
+  font-family:'Noto Serif TC',serif;
+}
+.header-cta:hover{background:var(--gold2);}
+
+.hero{
+  background:linear-gradient(135deg,#1C1810 0%,#3A2E18 50%,#2A2010 100%);
+  padding:64px 40px 56px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 120%,rgba(200,168,75,0.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-tag{font-size:11px;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;position:relative;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5.5vw,54px);line-height:1.15;color:#fff;margin-bottom:16px;position:relative;}
+.hero h1 em{color:#F5E6B8;font-style:normal;}
+.hero p{font-size:15px;color:rgba(255,255,255,0.60);line-height:1.85;max-width:460px;margin:0 auto;position:relative;}
+
+main{max-width:960px;margin:0 auto;padding:48px 28px 80px;}
+
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+@media(max-width:720px){.panel-grid{grid-template-columns:1fr;}}
+
+.panel{background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);padding:32px 28px;box-shadow:var(--shadow);}
+.panel-title{font-size:13px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold2);font-weight:700;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+
+.field{margin-bottom:26px;}
+.field:last-child{margin-bottom:0;}
+.field label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mid);margin-bottom:10px;letter-spacing:0.06em;}
+
+.input-wrap{position:relative;display:flex;align-items:center;}
+.input-wrap .suffix{position:absolute;right:14px;font-family:'DM Mono',monospace;font-size:14px;color:var(--gold);pointer-events:none;}
+input[type=number]{
+  width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:2px;
+  color:var(--dark);font-family:'DM Mono',monospace;font-size:18px;font-weight:500;
+  padding:12px 48px 12px 16px;outline:none;transition:border 0.2s,box-shadow 0.2s;
+}
+input[type=number]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,148,42,0.12);}
+input[type=number]::-webkit-inner-spin-button{display:none;}
+
+input[type=range]{
+  width:100%;-webkit-appearance:none;height:4px;background:var(--bg3);
+  border-radius:2px;outline:none;margin:8px 0 6px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);cursor:pointer;
+  box-shadow:0 2px 8px rgba(184,148,42,0.35);transition:transform 0.15s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);}
+.range-labels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--dimmer);}
+.range-val{font-family:'DM Mono',monospace;font-size:16px;font-weight:500;color:var(--gold2);text-align:right;margin-top:4px;}
+
+.result-panel{background:#fff;border:1px solid var(--border);border-top:3px solid var(--gold);padding:32px 28px;box-shadow:var(--shadow);}
+.result-panel-title{font-size:13px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold2);font-weight:700;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+
+.result-big{background:var(--bg2);border:1px solid var(--border);text-align:center;padding:24px 16px;margin-bottom:24px;}
+.result-big .num{font-family:'DM Serif Display',serif;font-size:58px;color:var(--gold);line-height:1;transition:all 0.4s ease;}
+.result-big .unit{font-size:24px;color:var(--gold2);}
+.result-big .label{font-size:12px;color:var(--dimmer);letter-spacing:0.12em;margin-top:8px;}
+
+.result-rows{margin-bottom:20px;}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(28,24,16,0.07);font-size:14px;}
+.result-row:last-child{border-bottom:none;}
+.result-row .rl{color:var(--dim);font-weight:500;}
+.result-row .rv{font-family:'DM Mono',monospace;font-size:15px;font-weight:500;color:var(--dark);}
+.result-row .rv.up{color:var(--up);font-weight:700;}
+.result-row .rv.gold{color:var(--gold);font-weight:700;}
+.result-row .rv.down{color:var(--down);}
+
+.bar-section{margin-bottom:20px;}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--dimmer);margin-bottom:7px;font-weight:600;}
+.bar-track{height:10px;background:var(--bg3);border-radius:5px;overflow:hidden;margin-bottom:10px;}
+.bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width 0.6s cubic-bezier(0.34,1.56,0.64,1);}
+
+.insight{background:var(--bg2);border-left:4px solid var(--gold);padding:16px 18px;font-size:13.5px;line-height:1.9;color:var(--mid);border-radius:0 2px 2px 0;}
+.insight strong{color:var(--gold2);font-weight:700;}
+
+.cta-section{
+  margin-top:64px;
+  background:linear-gradient(135deg,#1C1810,#3A2E18);
+  padding:64px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,168,75,0.15) 0%,transparent 65%);pointer-events:none;}
+.cta-tag{font-size:11px;letter-spacing:0.30em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;position:relative;}
+.cta-section h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,4vw,40px);color:#fff;margin-bottom:14px;line-height:1.25;position:relative;}
+.cta-section h2 em{color:#F5E6B8;font-style:normal;}
+.cta-section p{font-size:15px;color:rgba(255,255,255,0.60);line-height:1.9;max-width:440px;margin:0 auto 36px;position:relative;}
+.cta-btn-main{
+  display:inline-block;background:var(--gold);color:#1C1810;
+  font-size:16px;font-weight:900;letter-spacing:0.06em;
+  padding:18px 48px;text-decoration:none;transition:all 0.2s;
+  font-family:'Noto Serif TC',serif;position:relative;
+}
+.cta-btn-main:hover{background:#F5E6B8;transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,168,75,0.30);}
+
+footer{background:#fff;border-top:1px solid var(--border);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dimmer);}
+footer .fg{color:var(--gold);font-weight:700;}
+
+.tip{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-size:10px;cursor:help;position:relative;flex-shrink:0;}
+.tip:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1C1810;color:#F5E6B8;font-size:11px;padding:8px 12px;white-space:nowrap;border:1px solid rgba(200,168,75,0.35);z-index:20;line-height:1.6;pointer-events:none;font-family:'Noto Serif TC',serif;}
+
+@media(max-width:500px){
+  header{padding:0 16px;}
+  .hero{padding:48px 16px 48px;}
+  main{padding:32px 16px 60px;}
+  footer{flex-direction:column;gap:8px;text-align:center;padding:18px 16px;}
+  .cta-section{padding:48px 20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">leohouse_1218</div>
+  <a class="header-cta" href="https://forms.gle/Wy47NBuFnCwFAZ6ZA" target="_blank">免費諮詢 →</a>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">房地產槓桿試算</div>
+  <h1>你的自備款<br>能創造多少<em>現金流？</em></h1>
+  <p>輸入你的條件，立即算出租金報酬與現金流</p>
+</div>
+
+<main>
+  <div class="panel-grid">
+    <div class="panel">
+      <div class="panel-title">輸入條件</div>
+
+      <div class="field">
+        <label>房屋總價 <span class="tip" data-tip="你打算購買的房屋市值（萬元）">?</span></label>
+        <div class="input-wrap">
+          <span class="suffix">萬</span>
+          <input type="number" id="l-price" value="1000" min="100" max="10000" oninput="calc()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>自備款成數</label>
+        <input type="range" id="l-down" min="10" max="40" value="20" step="5" oninput="calc()">
+        <div class="range-labels"><span>10%</span><span>40%</span></div>
+        <div class="range-val" id="l-down-val">20%</div>
+      </div>
+
+      <div class="field">
+        <label>貸款年利率</label>
+        <input type="range" id="l-rate" min="1.5" max="4" value="2.5" step="0.1" oninput="calc()">
+        <div class="range-labels"><span>1.5%</span><span>4%</span></div>
+        <div class="range-val" id="l-rate-val">2.5%</div>
+      </div>
+
+      <div class="field">
+        <label>持有年數</label>
+        <input type="range" id="l-years" min="1" max="20" value="5" step="1" oninput="calc()">
+        <div class="range-labels"><span>1年</span><span>20年</span></div>
+        <div class="range-val" id="l-years-val">5 年</div>
+      </div>
+
+      <div class="field">
+        <label>年租金收益率 <span class="tip" data-tip="租金÷房價，台灣約1.5%~4%">?</span></label>
+        <input type="range" id="l-rent" min="0" max="10" value="2" step="0.1" oninput="calc()">
+        <div class="range-labels"><span>0%</span><span>10%</span></div>
+        <div class="range-val" id="l-rent-val">2.0%</div>
+      </div>
+    </div>
+
+    <div class="result-panel">
+      <div class="result-panel-title">試算結果</div>
+      <div class="result-big">
+        <div class="num"><span id="l-roi">—</span><span class="unit">%</span></div>
+        <div class="label">年化現金報酬率（租金 − 利息）</div>
+      </div>
+      <div class="result-rows">
+        <div class="result-row"><span class="rl">自備款</span><span class="rv gold" id="r-down">—</span></div>
+        <div class="result-row"><span class="rl">銀行貸款</span><span class="rv" id="r-loan">—</span></div>
+        <div class="result-row"><span class="rl">年租金收入</span><span class="rv up" id="r-rent">—</span></div>
+        <div class="result-row"><span class="rl">年利息成本</span><span class="rv down" id="r-interest">—</span></div>
+        <div class="result-row"><span class="rl">年淨現金流</span><span class="rv gold" id="r-net">—</span></div>
+        <div class="result-row"><span class="rl">持有期總淨現金流</span><span class="rv gold" id="r-total">—</span></div>
+      </div>
+      <div class="bar-section">
+        <div class="bar-label"><span>租金覆蓋利息比例</span><span id="l-bar-pct">—</span></div>
+        <div class="bar-track"><div class="bar-fill" id="l-bar" style="width:0%"></div></div>
+      </div>
+      <div class="insight" id="l-insight">調整左側條件，立即看到你的現金流分析。</div>
+    </div>
+  </div>
+
+  <div class="cta-section" id="cta">
+    <div class="cta-tag">下一步</div>
+    <h2>數字看完了<br>來聊你的<em>專屬方案</em></h2>
+    <p>每個人的資金與貸款空間都不同<br>填寫表單，讓我幫你量身規劃第一步</p>
+    <a class="cta-btn-main" href="https://forms.gle/Wy47NBuFnCwFAZ6ZA" target="_blank">📋 填寫免費諮詢表單 →</a>
+  </div>
+</main>
+
+<footer>
+  <span>數字僅供參考，非正式財務建議</span>
+  <span class="fg">leohouse_1218</span>
+</footer>
+
+<script>
+function fmt(n){ return n>=10000?(n/10000).toFixed(2)+'億':n.toFixed(1)+' 萬'; }
+function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
+
+function calc(){
+  const price  = parseFloat(document.getElementById('l-price').value)||1000;
+  const downP  = parseFloat(document.getElementById('l-down').value)||20;
+  const rate   = parseFloat(document.getElementById('l-rate').value)||2.5;
+  const years  = parseFloat(document.getElementById('l-years').value)||5;
+  const rentP  = parseFloat(document.getElementById('l-rent').value)||2;
+
+  const down   = price*downP/100;
+  const loan   = price-down;
+  const rent   = price*rentP/100;
+  const int_   = loan*rate/100;
+  const net    = rent-int_;
+  const total  = net*years;
+  const roi    = (net/down)*100;
+  const cover  = clamp((rent/int_)*100,0,200);
+
+  document.getElementById('l-down-val').textContent  = downP+'%　自備 '+down.toFixed(0)+' 萬';
+  document.getElementById('l-rate-val').textContent  = rate.toFixed(1)+'%';
+  document.getElementById('l-years-val').textContent = years+' 年';
+  document.getElementById('l-rent-val').textContent  = rentP.toFixed(1)+'%';
+  document.getElementById('l-roi').textContent       = roi.toFixed(1);
+  document.getElementById('r-down').textContent      = fmt(down);
+  document.getElementById('r-loan').textContent      = fmt(loan);
+  document.getElementById('r-rent').textContent      = '+'+fmt(rent)+' / 年';
+  document.getElementById('r-interest').textContent  = '-'+fmt(int_)+' / 年';
+  document.getElementById('r-net').textContent       = (net>=0?'+':'')+fmt(net)+' / 年';
+  document.getElementById('r-total').textContent     = (total>=0?'+':'')+fmt(total);
+  document.getElementById('l-bar').style.width       = clamp(cover/2,0,100)+'%';
+  document.getElementById('l-bar-pct').textContent   = cover.toFixed(0)+'%';
+
+  let msg='';
+  if(net<0) msg='⚠️ 租金收入<strong>無法覆蓋利息</strong>，每年需自行補差額 <strong>'+fmt(Math.abs(net))+'</strong>。可考慮提高租金收益率或降低貸款成數。';
+  else if(roi<3) msg='租金勉強打平利息，現金流尚可。這個標的的價值在<strong>長期增值潛力</strong>，而非現金流。';
+  else if(roi<8) msg='不錯！用 <strong>'+fmt(down)+'</strong> 自備款，年現金報酬約 <strong>'+roi.toFixed(1)+'%</strong>，優於多數定存和債券。';
+  else msg='🔥 優質現金流標的！年化報酬 <strong>'+roi.toFixed(1)+'%</strong>，遠超資金成本。這就是槓桿的威力。';
+  document.getElementById('l-insight').innerHTML=msg;
+}
+calc();
+</script>
+</body>
+</html>

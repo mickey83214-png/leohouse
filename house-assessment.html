@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>買房適合度評估表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C8A45A;
+  --gold-light: #E2C87A;
+  --gold-dim: #8A6A2A;
+  --gold-pale: #F5EDD8;
+  --cream: #FAF6EE;
+  --cream2: #F0E8D5;
+  --ink: #1C1608;
+  --ink-mid: #3A2E14;
+  --ink-soft: #7A6540;
+  --border: rgba(200,164,90,0.25);
+  --red: #C04030;
+  --green: #4A8A5A;
+  --yellow: #B8860B;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #E8DFC8;
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--ink);
+  padding: 28px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(200,164,90,0.3);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+.print-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: all 0.2s;
+}
+.print-btn:hover { background: var(--gold); color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 48px 40px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(200,164,90,0.15), transparent 65%);
+}
+.hero-tag {
+  display: inline-block;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-dim);
+  font-size: 10px;
+  letter-spacing: 4px;
+  padding: 4px 16px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 900;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 10px;
+  position: relative;
+}
+.hero-title .g { color: var(--gold); }
+.hero-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+  position: relative;
+}
+.hero-rule {
+  width: 64px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 18px auto;
+  position: relative;
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── SECTION ── */
+.section {
+  margin-bottom: 36px;
+  animation: up 0.5s ease both;
+}
+.section:nth-child(1){animation-delay:.05s}
+.section:nth-child(2){animation-delay:.10s}
+.section:nth-child(3){animation-delay:.15s}
+.section:nth-child(4){animation-delay:.20s}
+.section:nth-child(5){animation-delay:.25s}
+.section:nth-child(6){animation-delay:.30s}
+@keyframes up { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.section-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--gold-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--gold);
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 18px; font-weight: 900;
+  color: var(--ink);
+}
+.section-subtitle {
+  font-size: 11px; color: var(--ink-soft);
+  letter-spacing: 1px; margin-top: 2px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(80,55,8,0.08);
+}
+
+/* ── FIELD ROW ── */
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media(max-width:600px){ .field-grid{ grid-template-columns:1fr; } }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mid);
+  letter-spacing: 1px;
+}
+.field .hint {
+  font-size: 10px;
+  color: var(--ink-soft);
+  margin-top: -3px;
+}
+.field input[type="number"],
+.field input[type="text"],
+.field select {
+  background: var(--cream2);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: 'Noto Sans TC', sans-serif;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,164,90,0.12);
+}
+.field .unit {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+/* ── RESULT BOX ── */
+.result-box {
+  background: rgba(200,164,90,0.07);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.result-label { font-size: 12px; color: var(--ink-soft); }
+.result-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--gold-dim);
+  font-weight: 700;
+}
+.result-note { font-size: 11px; color: var(--ink-soft); width: 100%; margin-top: 2px; }
+
+/* ── STATUS BADGE ── */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.status.pass { background: rgba(74,138,90,0.12); color: var(--green); border: 1px solid rgba(74,138,90,0.3); }
+.status.warn { background: rgba(184,134,11,0.12); color: var(--yellow); border: 1px solid rgba(184,134,11,0.3); }
+.status.fail { background: rgba(192,64,48,0.12); color: var(--red); border: 1px solid rgba(192,64,48,0.3); }
+.status.neutral { background: rgba(200,164,90,0.1); color: var(--gold-dim); border: 1px solid var(--border); }
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 20px 0;
+  width: 60px;
+}
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 10px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.check-item:hover { background: rgba(200,164,90,0.05); }
+.check-item input[type="checkbox"] { display:none; }
+.check-box {
+  width: 20px; height: 20px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+  transition: background 0.2s;
+}
+.check-item.checked .check-box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.check-item.checked .check-box::after { content: '✓'; font-size: 12px; color: var(--ink); font-weight: 700; }
+.check-body { flex: 1; }
+.check-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.check-desc { font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
+
+/* ── SCORE SECTION ── */
+.score-card {
+  background: var(--ink);
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(28,22,8,0.2);
+}
+.score-title {
+  font-size: 11px; letter-spacing: 4px; color: var(--gold-dim);
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.score-ring-wrap {
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.score-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px; font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.score-max {
+  font-size: 20px; color: var(--gold-dim);
+  align-self: flex-end; padding-bottom: 10px;
+  margin-left: 4px;
+}
+.score-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 20px; font-weight: 900;
+  color: var(--cream); margin-bottom: 8px;
+}
+.score-desc {
+  font-size: 13px; color: var(--ink-soft); line-height: 1.8;
+  max-width: 480px; margin: 0 auto 20px;
+}
+.score-bar-wrap {
+  background: rgba(255,255,255,0.06);
+  border-radius: 100px;
+  height: 8px;
+  margin: 0 auto 24px;
+  max-width: 320px;
+  overflow: hidden;
+}
+.score-bar {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold-light));
+  transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+/* ── SUMMARY TABLE ── */
+.summary-table { width: 100%; border-collapse: collapse; }
+.summary-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(200,164,90,0.1);
+  font-size: 12px;
+  vertical-align: middle;
+}
+.summary-table td:first-child { color: var(--ink-soft); width: 45%; }
+.summary-table td:last-child { color: var(--cream); font-weight: 700; text-align: right; }
+.summary-table tr:last-child td { border-bottom: none; }
+
+/* ── ADVICE CARDS ── */
+.advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+@media(max-width:540px){ .advice-grid{ grid-template-columns:1fr; } }
+.advice-item {
+  padding: 14px;
+  border: 1px solid rgba(200,164,90,0.15);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
+}
+.advice-icon { font-size: 18px; margin-bottom: 6px; }
+.advice-title { font-size: 12px; font-weight: 700; color: var(--cream); margin-bottom: 4px; }
+.advice-text { font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
+
+/* ── PRINT ── */
+@media print {
+  body { background: white; }
+  .site-header { background: white; border-bottom: 2px solid #C8A45A; }
+  .hero { background: #1C1608; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-btn { display: none; }
+  .card { box-shadow: none; border: 1px solid #C8A45A; }
+  .score-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section { break-inside: avoid; }
+}
+
+/* ── MISC ── */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media(max-width:580px){ .two-col{ grid-template-columns:1fr; } }
+.full-width { grid-column: 1 / -1; }
+.mt8 { margin-top:8px; }
+.mt16 { margin-top:16px; }
+.info-note {
+  background: rgba(200,164,90,0.07);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 12px 16px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-top: 12px;
+}
+.info-note strong { color: var(--gold-dim); }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--ink);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 12px 48px rgba(28,22,8,0.25);
+}
+.cta-banner::before {
+  content:""; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 20% 0%, rgba(200,164,90,0.18) 0%, transparent 55%), radial-gradient(ellipse at 80% 100%, rgba(200,164,90,0.1) 0%, transparent 50%);
+  pointer-events:none;
+}
+.cta-inner { position:relative; padding:40px 36px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.cta-tag { font-size:10px; letter-spacing:4px; color:var(--gold-dim); text-transform:uppercase; margin-bottom:12px; }
+.cta-title { font-family:"Noto Serif TC",serif; font-size:clamp(22px,4vw,32px); font-weight:900; color:var(--cream); line-height:1.3; margin-bottom:4px; }
+.cta-rule { width:64px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:16px auto; }
+.cta-desc { font-size:14px; color:var(--ink-soft); line-height:1.85; margin-bottom:20px; max-width:480px; }
+.cta-desc strong { color:var(--cream); }
+.cta-points { display:flex; flex-direction:column; gap:8px; margin-bottom:28px; width:100%; max-width:420px; }
+.cta-point { display:flex; align-items:center; gap:10px; font-size:13px; color:#C0A878; text-align:left; padding:8px 14px; background:rgba(200,164,90,0.06); border:1px solid rgba(200,164,90,0.12); border-radius:2px; }
+.cta-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+.cta-btn { display:inline-block; background:linear-gradient(135deg,#C8A45A,#E2C87A); color:var(--ink); font-size:15px; font-weight:900; font-family:"Noto Sans TC",sans-serif; letter-spacing:2px; padding:16px 40px; border-radius:100px; text-decoration:none; margin-bottom:14px; transition:transform 0.2s, box-shadow 0.2s; box-shadow:0 4px 24px rgba(200,164,90,0.35); }
+.cta-btn:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(200,164,90,0.45); }
+.cta-sub { font-size:11px; color:#4A3A1E; letter-spacing:1px; }
+@media print { .cta-banner { display:none; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">買房適合度評估表</div>
+  <button class="print-btn" onclick="window.print()">🖨️ 列印 / 儲存PDF</button>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">Home Buying Readiness Assessment</div>
+  <h1 class="hero-title">你現在<span class="g">適合買房</span>嗎？</h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">填入你的真實數字，系統自動幫你算出結果<br>財務 × 房貸 × 頭期款 × 心態，4個面向完整評估</p>
+</div>
+
+<div class="main">
+
+  <!-- ══ SECTION 1 財務現況 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">財務現況</div>
+        <div class="section-subtitle">你每個月的錢，到底去哪了？</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label>月薪（稅後）</label>
+          <div class="hint">實際入帳金額</div>
+          <input type="number" id="salary" placeholder="例：50000" oninput="calculate()">
+          <div class="unit">元 / 月</div>
+        </div>
+        <div class="field">
+          <label>其他收入</label>
+          <div class="hint">兼職、投資配息等</div>
+          <input type="number" id="other-income" placeholder="例：5000" oninput="calculate()">
+          <div class="unit">元 / 月</div>
+        </div>
+        <div class="field">
+          <label>每月固定支出</label>
+          <div class="hint">租金、交通、保險等</div>
+          <input type="number" id="expenses" placeholder="例：25000" oninput="calculate()">
+          <div class="unit">元 / 月</div>
+        </div>
+        <div class="field">
+          <label>每月實際存款</label>
+          <div class="hint">每個月真的存下來的</div>
+          <input type="number" id="monthly-save" placeholder="例：15000" oninput="calculate()">
+          <div class="unit">元 / 月</div>
+        </div>
+      </div>
+      <div class="result-box" id="finance-result">
+        <div>
+          <div class="result-label">每月結餘（收入 − 支出）</div>
+          <div class="result-val" id="monthly-surplus">—</div>
+        </div>
+        <div id="finance-status" class="status neutral">請填入數字</div>
+        <div class="result-note" id="finance-note">填入上方數字後自動計算</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 2 現有資產 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">現有資產狀況</div>
+        <div class="section-subtitle">你現在手上有多少子彈？</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label>目前存款總額</label>
+          <div class="hint">銀行存款 + 定存</div>
+          <input type="number" id="savings" placeholder="例：500000" oninput="calculate()">
+          <div class="unit">元</div>
+        </div>
+        <div class="field">
+          <label>投資資產（可變現）</label>
+          <div class="hint">股票、基金等</div>
+          <input type="number" id="investments" placeholder="例：200000" oninput="calculate()">
+          <div class="unit">元</div>
+        </div>
+        <div class="field">
+          <label>目前負債</label>
+          <div class="hint">信用卡、車貸、學貸等</div>
+          <input type="number" id="debt" placeholder="例：0" oninput="calculate()">
+          <div class="unit">元</div>
+        </div>
+        <div class="field">
+          <label>緊急預備金</label>
+          <div class="hint">保留不動用的救急金</div>
+          <input type="number" id="emergency" placeholder="例：150000" oninput="calculate()">
+          <div class="unit">元（建議 3–6 個月支出）</div>
+        </div>
+      </div>
+      <div class="result-box" id="asset-result">
+        <div>
+          <div class="result-label">淨資產（存款＋投資 − 負債）</div>
+          <div class="result-val" id="net-asset">—</div>
+        </div>
+        <div id="asset-status" class="status neutral">請填入數字</div>
+        <div class="result-note" id="asset-note">填入上方數字後自動計算</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 3 目標房屋 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">目標房屋設定</div>
+        <div class="section-subtitle">你想買的房子，需要準備多少？</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="field-grid">
+        <div class="field">
+          <label>目標房價</label>
+          <input type="number" id="house-price" placeholder="例：10000000" oninput="calculate()">
+          <div class="unit">元（例：1,000萬 = 10000000）</div>
+        </div>
+        <div class="field">
+          <label>貸款成數</label>
+          <select id="loan-ratio" onchange="calculate()">
+            <option value="0.7">7成貸款</option>
+            <option value="0.75">7.5成貸款</option>
+            <option value="0.8" selected>8成貸款</option>
+            <option value="0.85">8.5成貸款</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>貸款年限</label>
+          <select id="loan-years" onchange="calculate()">
+            <option value="20">20年</option>
+            <option value="25">25年</option>
+            <option value="30" selected>30年</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>年利率（房貸）</label>
+          <input type="number" id="interest-rate" placeholder="例：2.1" step="0.1" oninput="calculate()">
+          <div class="unit">%（目前約 2.0–2.5%）</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="two-col">
+        <div class="result-box">
+          <div>
+            <div class="result-label">需準備頭期款</div>
+            <div class="result-val" id="down-payment">—</div>
+          </div>
+          <div class="result-note">房價 × (1 − 貸款成數)</div>
+        </div>
+        <div class="result-box">
+          <div>
+            <div class="result-label">貸款總額</div>
+            <div class="result-val" id="loan-amount">—</div>
+          </div>
+          <div class="result-note">房價 × 貸款成數</div>
+        </div>
+        <div class="result-box full-width" style="flex-direction:column; align-items:flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div class="result-label">每月還款金額</div>
+              <div class="result-val" id="monthly-payment">—</div>
+            </div>
+            <div id="payment-status" class="status neutral" style="align-self:center;">請填入數字</div>
+          </div>
+          <div class="result-note" id="payment-note">建議月薪 ÷ 3 ≥ 月付房貸（即房貸不超過月薪的 1/3）</div>
+        </div>
+      </div>
+
+      <div class="info-note">
+        ⚠️ <strong>隱形費用提醒：</strong>買房第一年還需準備 代書費（約2–5萬）、火險地震險、裝潢費、搬家費等，建議額外預留房價的 <strong>3–5%</strong> 作為緩衝。
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 4 頭期款時程 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">頭期款存夠要多久？</div>
+        <div class="section-subtitle">距離你的目標，還差幾步？</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="result-box" id="timeline-result" style="flex-direction:column; align-items:flex-start; gap:12px;">
+        <div style="width:100%; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div class="result-label">目前存款 vs 需要頭期款</div>
+            <div class="result-val" id="gap-amount">—</div>
+          </div>
+          <div id="timeline-status" class="status neutral" style="align-self:center;">請先填入第2、3區</div>
+        </div>
+        <div style="width:100%; background:rgba(200,164,90,0.1); height:6px; border-radius:3px; overflow:hidden;">
+          <div id="progress-bar" style="height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold-light)); width:0%; transition:width 0.8s ease; border-radius:3px;"></div>
+        </div>
+        <div class="result-note" id="timeline-note">填入存款與目標房價後自動計算</div>
+        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px; color:var(--ink-soft); margin-bottom:4px;">還差</div>
+            <div style="font-family:'Playfair Display',serif; font-size:20px; color:var(--gold-dim);" id="gap-display">—</div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:var(--ink-soft); margin-bottom:4px;">照目前存款速度，還需</div>
+            <div style="font-family:'Playfair Display',serif; font-size:20px; color:var(--gold-dim);" id="months-needed">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 5 心態檢核 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">心態準備度</div>
+        <div class="section-subtitle">買房不只是錢的問題，這幾題你想清楚了嗎？</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="checklist" id="mindset-list">
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-body">
+            <div class="check-title">我能接受未來 20–30 年每月固定支出增加</div>
+            <div class="check-desc">房貸是長達數十年的財務承諾，生活品質會受影響</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-body">
+            <div class="check-title">我確認這個地點 5 年內不會需要搬遷</div>
+            <div class="check-desc">工作變動、家庭狀況、區域發展都要納入考量</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-body">
+            <div class="check-title">我有能力應對房市短期下跌不恐慌</div>
+            <div class="check-desc">房價波動正常，買自住房要做好持有的心理準備</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-body">
+            <div class="check-title">購屋後仍保有 3 個月以上緊急預備金</div>
+            <div class="check-desc">不能把所有存款都壓進頭期款，要留生活安全墊</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-body">
+            <div class="check-title">我已和家人/伴侶充分討論並達成共識</div>
+            <div class="check-desc">買房是家庭決定，需要一致的財務規劃方向</div>
+          </div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-body">
+            <div class="check-title">我清楚這次買房是自住而非純投資</div>
+            <div class="check-desc">自住與投資的評估標準完全不同，目的要先確認</div>
+          </div>
+        </div>
+      </div>
+      <div class="result-box mt16" id="mindset-result">
+        <div>
+          <div class="result-label">心態準備度</div>
+          <div class="result-val" id="mindset-score">0 / 6</div>
+        </div>
+        <div id="mindset-status" class="status neutral">勾選後顯示結果</div>
+        <div class="result-note" id="mindset-note">建議 5–6 項都確認才適合進入買房流程</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 6 綜合評估結果 ══ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">綜合評估結果</div>
+        <div class="section-subtitle">根據你填入的資訊，系統幫你算出適合度分數</div>
+      </div>
+    </div>
+    <div class="score-card">
+      <div class="score-title">Your Home Buying Readiness Score</div>
+      <div class="score-ring-wrap">
+        <div class="score-num" id="total-score">0</div>
+        <div class="score-max">/ 100</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar" id="score-bar"></div>
+      </div>
+      <div class="score-label" id="score-label">請填入上方各項資料</div>
+      <div class="score-desc" id="score-desc">填入財務數字與勾選心態題目後，系統將自動產生你的專屬評估結果。</div>
+
+      <div class="divider" style="background:linear-gradient(90deg,transparent,var(--gold-dim),transparent); width:100%; margin:20px 0;"></div>
+
+      <!-- summary table -->
+      <table class="summary-table" id="summary-table">
+        <tr><td>財務健康度</td><td id="s-finance">—</td></tr>
+        <tr><td>資產準備度</td><td id="s-asset">—</td></tr>
+        <tr><td>房貸承受度</td><td id="s-payment">—</td></tr>
+        <tr><td>頭期款準備</td><td id="s-timeline">—</td></tr>
+        <tr><td>心態準備度</td><td id="s-mindset">—</td></tr>
+      </table>
+
+      <div class="divider" style="background:linear-gradient(90deg,transparent,var(--gold-dim),transparent); width:100%; margin:20px 0;"></div>
+
+      <!-- advice -->
+      <div class="advice-grid" id="advice-grid">
+        <div class="advice-item">
+          <div class="advice-icon">📋</div>
+          <div class="advice-title">填入資料後</div>
+          <div class="advice-text">系統將根據你的實際數字，給出個人化的下一步建議</div>
+        </div>
+        <div class="advice-item">
+          <div class="advice-icon">💡</div>
+          <div class="advice-title">誠實填寫</div>
+          <div class="advice-text">數字越真實，評估越準確，給自己一個清楚的答案</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CTA 諮詢表單引導 ══ -->
+  <div class="section">
+    <div class="cta-banner">
+      <div class="cta-inner">
+        <div class="cta-tag">下一步</div>
+        <div class="cta-title">評估完了，然後呢？</div>
+        <div class="cta-rule"></div>
+        <div class="cta-desc">
+          數字只是起點<br>
+          真正的買房規劃，需要有人幫你把所有條件整合在一起<br>
+          <strong>免費諮詢，30分鐘讓你的方向更清楚</strong>
+        </div>
+        <div class="cta-points">
+          <div class="cta-point"><span class="cta-dot"></span>根據你的財務狀況，給出個人化建議</div>
+          <div class="cta-point"><span class="cta-dot"></span>幫你試算真實的貸款條件與每月還款壓力</div>
+          <div class="cta-point"><span class="cta-dot"></span>釐清你現在最適合的下一步是什麼</div>
+        </div>
+        <a href="https://forms.gle/CReyRVC81h3nftnF7" target="_blank" class="cta-btn">
+          📋 填寫免費諮詢表單
+        </a>
+        <div class="cta-sub">不推銷・不壓迫・只給你一個清楚的答案</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function fmt(n) {
+  if (isNaN(n) || n === null) return '—';
+  return Math.round(n).toLocaleString('zh-TW') + ' 元';
+}
+function fmtM(n) {
+  if (isNaN(n) || n === null || n <= 0) return '—';
+  const y = Math.floor(n / 12);
+  const m = Math.round(n % 12);
+  if (y === 0) return m + ' 個月';
+  if (m === 0) return y + ' 年';
+  return y + ' 年 ' + m + ' 個月';
+}
+function getVal(id) {
+  const v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? 0 : v;
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  calculate();
+}
+
+function calculate() {
+  // ── 1. FINANCE ──
+  const salary = getVal('salary');
+  const otherIncome = getVal('other-income');
+  const expenses = getVal('expenses');
+  const monthlySave = getVal('monthly-save');
+  const totalIncome = salary + otherIncome;
+  const surplus = totalIncome - expenses;
+
+  let financeScore = 0;
+  let financeStatus = 'neutral';
+  let financeNote = '';
+
+  if (totalIncome > 0) {
+    document.getElementById('monthly-surplus').textContent = fmt(surplus);
+    const ratio = surplus / totalIncome;
+    if (ratio >= 0.35) {
+      financeStatus = 'pass'; financeNote = '✦ 結餘率 ' + Math.round(ratio*100) + '%，財務健康，儲蓄空間充足'; financeScore = 25;
+    } else if (ratio >= 0.2) {
+      financeStatus = 'warn'; financeNote = '⚠ 結餘率 ' + Math.round(ratio*100) + '%，尚可但偏緊，建議先優化支出'; financeScore = 15;
+    } else {
+      financeStatus = 'fail'; financeNote = '✕ 結餘率 ' + Math.round(ratio*100) + '%，支出偏高，建議先改善現金流'; financeScore = 5;
+    }
+  } else {
+    document.getElementById('monthly-surplus').textContent = '—';
+    financeNote = '請填入月薪與支出';
+  }
+  setStatus('finance-status', financeStatus, ['pass','優秀','warn','尚可','fail','偏緊','neutral','請填入數字']);
+  document.getElementById('finance-note').textContent = financeNote;
+  document.getElementById('s-finance').textContent = financeScore > 0 ? (financeScore + ' / 25') : '—';
+
+  // ── 2. ASSET ──
+  const savings = getVal('savings');
+  const investments = getVal('investments');
+  const debt = getVal('debt');
+  const emergency = getVal('emergency');
+  const netAsset = savings + investments - debt;
+
+  let assetScore = 0;
+  let assetStatus = 'neutral';
+  let assetNote = '';
+
+  if (savings > 0 || investments > 0) {
+    document.getElementById('net-asset').textContent = fmt(netAsset);
+    const emergencyNeeded = expenses * 3;
+    if (debt === 0 && emergency >= emergencyNeeded) {
+      assetStatus = 'pass'; assetNote = '✦ 無負債且緊急預備金充足，資產狀況良好'; assetScore = 20;
+    } else if (debt < salary * 6 && emergency >= emergencyNeeded * 0.5) {
+      assetStatus = 'warn'; assetNote = '⚠ 有部分負債或預備金不足，建議先清償高利率負債'; assetScore = 12;
+    } else {
+      assetStatus = 'fail'; assetNote = '✕ 負債偏高或缺乏預備金，建議先穩固財務基礎'; assetScore = 4;
+    }
+  } else {
+    document.getElementById('net-asset').textContent = '—';
+    assetNote = '請填入存款與資產數字';
+  }
+  setStatus('asset-status', assetStatus, ['pass','良好','warn','尚可','fail','需改善','neutral','請填入數字']);
+  document.getElementById('asset-note').textContent = assetNote;
+  document.getElementById('s-asset').textContent = assetScore > 0 ? (assetScore + ' / 20') : '—';
+
+  // ── 3. LOAN ──
+  const housePrice = getVal('house-price');
+  const loanRatio = parseFloat(document.getElementById('loan-ratio').value);
+  const loanYears = parseFloat(document.getElementById('loan-years').value);
+  const interestRate = getVal('interest-rate');
+
+  let paymentScore = 0;
+  let paymentStatus = 'neutral';
+  let paymentNote = '建議月薪的 1/3 以下為安全範圍';
+
+  if (housePrice > 0) {
+    const downPayment = housePrice * (1 - loanRatio);
+    const loanAmount = housePrice * loanRatio;
+    const monthlyRate = (interestRate > 0 ? interestRate : 2.2) / 100 / 12;
+    const n = loanYears * 12;
+    const monthly = loanAmount * monthlyRate * Math.pow(1+monthlyRate, n) / (Math.pow(1+monthlyRate,n)-1);
+
+    document.getElementById('down-payment').textContent = fmt(downPayment);
+    document.getElementById('loan-amount').textContent = fmt(loanAmount);
+    document.getElementById('monthly-payment').textContent = fmt(monthly);
+
+    if (totalIncome > 0) {
+      const ratio = monthly / totalIncome;
+      if (ratio <= 0.3) {
+        paymentStatus = 'pass'; paymentNote = '✦ 月付房貸佔月收入 ' + Math.round(ratio*100) + '%，在安全範圍內'; paymentScore = 25;
+      } else if (ratio <= 0.4) {
+        paymentStatus = 'warn'; paymentNote = '⚠ 月付房貸佔月收入 ' + Math.round(ratio*100) + '%，稍緊，需謹慎評估'; paymentScore = 15;
+      } else {
+        paymentStatus = 'fail'; paymentNote = '✕ 月付房貸佔月收入 ' + Math.round(ratio*100) + '%，超出安全範圍，壓力過大'; paymentScore = 5;
+      }
+    }
+
+    // ── 4. TIMELINE ──
+    const available = savings + investments - debt - emergency;
+    const gap = downPayment - available;
+    document.getElementById('gap-amount').textContent = available >= downPayment ? '已達標 ✦' : fmt(gap) + ' 缺口';
+    document.getElementById('gap-display').textContent = gap <= 0 ? '已足夠' : fmt(gap);
+
+    const effectiveSave = monthlySave > 0 ? monthlySave : (surplus > 0 ? surplus * 0.7 : 0);
+    let timelineStatus = 'neutral';
+    let timelineNote = '';
+
+    if (gap <= 0) {
+      document.getElementById('months-needed').textContent = '隨時可以了';
+      document.getElementById('progress-bar').style.width = '100%';
+      timelineStatus = 'pass'; timelineNote = '✦ 你的存款已達到頭期款需求，可以開始認真看房了！';
+    } else if (effectiveSave > 0) {
+      const months = gap / effectiveSave;
+      document.getElementById('months-needed').textContent = fmtM(months);
+      const pct = Math.min(available / downPayment * 100, 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      if (months <= 24) {
+        timelineStatus = 'pass'; timelineNote = '✦ 約 ' + fmtM(months) + ' 可存到頭期款，距離不遠了';
+      } else if (months <= 48) {
+        timelineStatus = 'warn'; timelineNote = '⚠ 約 ' + fmtM(months) + ' 可達標，可考慮增加存款速度';
+      } else {
+        timelineStatus = 'fail'; timelineNote = '✕ 需要 ' + fmtM(months) + '，建議先提升收入或調整目標房價';
+      }
+    } else {
+      document.getElementById('months-needed').textContent = '請填入存款速度';
+      timelineNote = '請填入每月存款金額';
+    }
+    setStatus('timeline-status', timelineStatus, ['pass','已達標','warn','努力中','fail','還需加油','neutral','請填入數字']);
+    document.getElementById('timeline-note').textContent = timelineNote;
+    const timelineScore = timelineStatus === 'pass' ? 15 : timelineStatus === 'warn' ? 9 : timelineStatus === 'fail' ? 3 : 0;
+    document.getElementById('s-timeline').textContent = timelineScore > 0 ? (timelineScore + ' / 15') : '—';
+
+    setStatus('payment-status', paymentStatus, ['pass','安全','warn','稍緊','fail','過高','neutral','請填入月薪']);
+    document.getElementById('payment-note').textContent = paymentNote;
+    document.getElementById('s-payment').textContent = paymentScore > 0 ? (paymentScore + ' / 25') : '—';
+  }
+
+  // ── 5. MINDSET ──
+  const checks = document.querySelectorAll('.check-item.checked');
+  const mindsetCount = checks.length;
+  let mindsetScore = 0;
+  let mindsetStatus = 'neutral';
+  let mindsetNote = '';
+  document.getElementById('mindset-score').textContent = mindsetCount + ' / 6';
+
+  if (mindsetCount === 6) {
+    mindsetStatus = 'pass'; mindsetNote = '✦ 6/6 全部確認，心態準備充分！'; mindsetScore = 15;
+  } else if (mindsetCount >= 4) {
+    mindsetStatus = 'warn'; mindsetNote = '⚠ ' + mindsetCount + '/6，大致準備好，建議再想清楚未勾選的項目'; mindsetScore = 10;
+  } else if (mindsetCount > 0) {
+    mindsetStatus = 'fail'; mindsetNote = '✕ ' + mindsetCount + '/6，還有幾個重要問題需要想清楚'; mindsetScore = 4;
+  } else {
+    mindsetNote = '請勾選符合的項目';
+  }
+  setStatus('mindset-status', mindsetStatus, ['pass','充分準備','warn','大致準備','fail','需再思考','neutral','勾選後顯示']);
+  document.getElementById('mindset-note').textContent = mindsetNote;
+  document.getElementById('s-mindset').textContent = mindsetCount > 0 ? (mindsetScore + ' / 15') : '—';
+
+  // ── TOTAL SCORE ──
+  const loanScore = paymentScore;
+  const timelineScoreVal = parseInt(document.getElementById('s-timeline').textContent) || 0;
+  const total = financeScore + assetScore + loanScore + timelineScoreVal + mindsetScore;
+
+  if (total > 0) {
+    document.getElementById('total-score').textContent = total;
+    document.getElementById('score-bar').style.width = total + '%';
+    updateScoreLabel(total);
+  }
+}
+
+function updateScoreLabel(score) {
+  let label, desc, advices;
+  if (score >= 80) {
+    label = '🏡 強烈建議：可以認真行動了';
+    desc = '你的財務狀況、資產準備、貸款承受度與心態都已相當成熟。建議開始認真看房、與銀行洽談貸款條件，並找專業人士協助規劃。';
+    advices = [
+      {icon:'✦', t:'開始積極看房', d:'你的條件符合，可以開始縮小地區與物件範圍'},
+      {icon:'✦', t:'預先詢問貸款條件', d:'聯繫銀行或貸款顧問，了解你能拿到的最佳利率'},
+      {icon:'✦', t:'試算總持有成本', d:'含裝潢、稅費、管理費，完整試算購後財務'},
+      {icon:'✦', t:'保留彈性預備金', d:'成交後確保仍有足夠的緊急預備金'}
+    ];
+  } else if (score >= 60) {
+    label = '📋 準備中：再打穩基礎就可以了';
+    desc = '整體方向是對的，部分條件還需要加強。建議針對弱項集中改善，6–12個月後重新評估，離目標不遠了。';
+    advices = [
+      {icon:'⚠', t:'優化最弱的面向', d:'對照上方各項分數，集中火力改善最低分的項目'},
+      {icon:'⚠', t:'加速存款速度', d:'檢視每月支出，找出可壓縮的部分'},
+      {icon:'⚠', t:'開始了解市場', d:'先研究目標區域的房市，積累看房經驗'},
+      {icon:'⚠', t:'3個月後重新填寫', d:'追蹤你的進步，確認是否已達到理想狀態'}
+    ];
+  } else if (score >= 40) {
+    label = '⏳ 還需準備：先把基礎打好';
+    desc = '目前還有幾個重要面向未達標準。不用焦慮，這份表格告訴你的是現在的起點，接下來有方向地改善就好。';
+    advices = [
+      {icon:'📌', t:'先清償高利率負債', d:'負債是財務的最大阻力，先把這個解決掉'},
+      {icon:'📌', t:'建立緊急預備金', d:'至少要有 3 個月支出的緊急備用金'},
+      {icon:'📌', t:'提升收入或降低支出', d:'增加每月結餘才能加速存款速度'},
+      {icon:'📌', t:'12個月後重新評估', d:'給自己一個具體的時間節點，持續追蹤'}
+    ];
+  } else {
+    label = '🌱 打好地基：現在還不是時候';
+    desc = '目前財務基礎還需要加強，這不是壞事——你現在知道了自己的起點，比那些不知道的人更有優勢。';
+    advices = [
+      {icon:'💡', t:'先聚焦財務教育', d:'學習記帳、預算規劃，建立正確的財務習慣'},
+      {icon:'💡', t:'設定 1 年存款目標', d:'從每月固定存款開始，建立儲蓄肌肉'},
+      {icon:'💡', t:'不急著買房', d:'現在的租屋期間，是你累積子彈的最好時機'},
+      {icon:'💡', t:'半年後重新評估', d:'持續改善，每半年重填這張表追蹤進步'}
+    ];
+  }
+  document.getElementById('score-label').textContent = label;
+  document.getElementById('score-desc').textContent = desc;
+  const grid = document.getElementById('advice-grid');
+  grid.innerHTML = advices.map(a =>
+    `<div class="advice-item"><div class="advice-icon">${a.icon}</div><div class="advice-title">${a.t}</div><div class="advice-text">${a.d}</div></div>`
+  ).join('');
+}
+
+function setStatus(id, type, map) {
+  const el = document.getElementById(id);
+  el.className = 'status ' + type;
+  const idx = map.indexOf(type);
+  el.textContent = idx >= 0 ? map[idx+1] : '—';
+}
+
+// init
+calculate();
+</script>
+</body>
+</html>
